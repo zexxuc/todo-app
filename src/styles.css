@@ -1,0 +1,178 @@
+:root {
+  --bg: #0f172a;          /* тёмный фон */
+  --card: #111827;        /* карточки */
+  --text: #e5e7eb;        /* основной текст */
+  --muted: #9ca3af;       /* вторичный текст */
+  --accent: #6366f1;      /* indigo */
+  --accent-hover: #4f46e5;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  color: var(--text);
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+  margin: 0 0 20px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* FORM */
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+input {
+  flex: 1;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
+}
+
+form button {
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  padding: 0 18px;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+form button:hover {
+  background: var(--accent-hover);
+}
+
+form button:active {
+  transform: scale(0.96);
+}
+
+/* FILTERS */
+
+.filters {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.filters button {
+  background: transparent;
+  border: 1px solid #1e293b;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filters button:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.filters button:focus {
+  outline: none;
+}
+
+/* LIST */
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  transition: transform 0.15s, border 0.15s, box-shadow 0.15s;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+li span {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* DONE */
+
+li.done {
+  opacity: 0.6;
+}
+
+li.done span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* DELETE */
+
+li button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.1s;
+}
+
+li button:hover {
+  color: var(--danger);
+}
+
+li button:active {
+  transform: scale(0.9);
+}
